@@ -1,0 +1,14 @@
+--- PostGre SQL Query
+SELECT D.DeptName,COUNT(E.EmpID) as Employee_Count, AVG(E.Salary)::Numeric(10,0) as AVERAGE,
+(CASE
+WHEN AVG(E.Salary) IS NULL THEN 'NO EMPLOYEES'
+WHEN AVG(E.Salary)>=60000 THEN 'HIGH AVG'
+WHEN AVG(E.Salary) BETWEEN 50000 AND 59999 THEN 'MEDIUM AVG'
+ELSE 'LOW AVG'
+END) AS SALARY_CATEGORY
+FROM Departments as D
+LEFT JOIN 
+Employees as E
+ON 
+D.DeptID=E.DeptID
+GROUP BY D.DeptName
